@@ -1,0 +1,191 @@
+.learn-section-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  min-height: 80vh;
+}
+
+.learn-sidebar {
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: calc(var(--spacing-md) + 70px);
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.learn-sidebar h3 {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-highlight);
+  font-size: 1.2rem;
+  position: relative;
+}
+
+.learn-sidebar h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 40px;
+  height: 2px;
+  background: var(--color-safe);
+  border-radius: var(--border-radius-sm);
+}
+
+.learn-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-lg) 0;
+}
+
+.learn-sidebar li {
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.learn-sidebar li:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(5px);
+}
+
+.learn-sidebar li.active {
+  background-color: rgba(78, 204, 163, 0.1);
+  color: var(--color-safe);
+  border-left: 3px solid var(--color-safe);
+}
+
+.sidebar-cta {
+  margin-top: var(--spacing-xl);
+}
+
+.learn-main {
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Content Styling */
+.learn-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.learn-content h2 {
+  margin-bottom: var(--spacing-xl);
+  font-size: 2rem;
+  color: var(--color-text-highlight);
+  text-align: center;
+}
+
+.learn-subsection {
+  margin-bottom: var(--spacing-xl);
+  animation: fadeIn var(--transition-medium);
+}
+
+.learn-subsection h3 {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-safe);
+  font-size: 1.4rem;
+}
+
+.learn-subsection p {
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.learn-subsection ul {
+  padding-left: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.learn-subsection li {
+  margin-bottom: var(--spacing-md);
+  line-height: 1.6;
+}
+
+/* Topic Grid for Overview */
+.learn-overview {
+  text-align: center;
+}
+
+.learn-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.learn-topic-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.learn-topic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-safe);
+  background-color: rgba(78, 204, 163, 0.05);
+}
+
+.learn-topic-card h3 {
+  color: var(--color-text-highlight);
+  margin-bottom: var(--spacing-md);
+  font-size: 1.3rem;
+}
+
+.learn-topic-card p {
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* Code blocks */
+.code-block {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-family: monospace;
+  margin: var(--spacing-md) 0;
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  .learn-section-container {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .learn-section-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .learn-sidebar {
+    position: relative;
+    top: 0;
+    max-height: none;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .learn-topics-grid {
+    grid-template-columns: 1fr;
+  }
+}

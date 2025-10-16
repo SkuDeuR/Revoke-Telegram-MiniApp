@@ -1,0 +1,39 @@
+{
+  "address": "vhJqC3pSVjdpavtLzREssFYMwXfSyLMrmYgxZy56LQe",
+  "metadata": {
+    "name": "revoke_program",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "transfer_all_sol",
+      "discriminator": [146, 150, 218, 17, 95, 35, 206, 120],
+      "accounts": [
+        {
+          "name": "from",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "to",
+          "docs": ["Le compte PDA où les SOL seront transférés"],
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InsufficientFunds",
+      "msg": "Fonds insuffisants pour effectuer le transfert"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+.scanner-section {
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.scanner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.scan-button {
+  background-color: var(--color-safe);
+  color: #fff;
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.scan-button:hover:not(:disabled) {
+  background-color: var(--color-safe-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.scan-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.scan-button:disabled {
+  background-color: var(--color-safe-dark);
+  cursor: not-allowed;
+}
+
+.revoke-button {
+  background-color: var(--color-critical);
+  color: #fff;
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  animation: pulse 2s infinite;
+}
+
+.revoke-button:hover {
+  background-color: #ff6a85;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  animation: none;
+}
+
+.revoke-button:active {
+  transform: translateY(0);
+}
+
+.demo-mode {
+  margin-top: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.demo-mode input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+.scanning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg) 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(78, 204, 163, 0.2);
+  border-radius: 50%;
+  border-left-color: var(--color-safe);
+  margin-bottom: var(--spacing-md);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.scan-results {
+  padding: var(--spacing-lg);
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-lg);
+  margin-top: var(--spacing-lg);
+  animation: fadeIn var(--transition-medium);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.stat {
+  text-align: center;
+  padding: var(--spacing-md);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  flex: 1;
+  min-width: 150px;
+  transition: transform var(--transition-fast);
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-text-highlight);
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+.stat-number.danger {
+  color: var(--color-critical);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.threats-list {
+  margin-top: var(--spacing-lg);
+}
+
+.threats-list h4 {
+  color: var(--color-critical);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.threat-item {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  border-left: 3px solid var(--color-critical);
+  transition: transform var(--transition-fast);
+}
+
+.threat-item:hover {
+  transform: translateX(5px);
+}
+
+.threat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.threat-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.threat-risk {
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: var(--border-radius-sm);
+  color: white;
+  font-weight: 500;
+}
+
+.threat-address {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+  word-break: break-all;
+}
+
+.threat-description {
+  font-size: 0.9rem;
+}
+
+.risk-warning {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background-color: rgba(255, 84, 112, 0.1);
+  border-radius: var(--border-radius-md);
+  border-left: 3px solid var(--color-critical);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.warning-revoke-button {
+  background-color: var(--color-critical);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.warning-revoke-button:hover {
+  background-color: #ff6a85;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .scanner-section {
+    padding: var(--spacing-lg);
+  }
+  
+  .stats {
+    flex-direction: column;
+  }
+}
+
+.threat-link {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid rgba(78, 204, 163, 0.2);
+}
+
+.solscan-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: linear-gradient(135deg, rgba(127, 90, 240, 0.2), rgba(127, 90, 240, 0.3));
+  color: var(--color-accent);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--color-accent);
+}
+
+.solscan-link:hover {
+  background: linear-gradient(135deg, rgba(127, 90, 240, 0.3), rgba(127, 90, 240, 0.4));
+  color: var(--color-accent-hover);
+  text-decoration: none;
+  transform: translateX(3px);
+  box-shadow: 0 2px 8px rgba(127, 90, 240, 0.3);
+}
+
+.threat-address {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  margin: var(--spacing-xs) 0;
+  word-break: break-all;
+}
+
+.threat-address strong {
+  color: var(--color-text-highlight);
+  font-family: inherit;
+}

@@ -1,0 +1,74 @@
+.telegram-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--tg-theme-bg-color, #ffffff);
+  border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  padding: 10px 15px;
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.telegram-user {
+  font-size: 14px;
+  color: var(--tg-theme-text-color, #000);
+  font-weight: 500;
+}
+
+.wallet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.wallet-address {
+  color: var(--tg-theme-text-color, #000);
+  font-family: monospace;
+}
+
+.wallet-balance {
+  color: var(--tg-theme-hint-color, #999);
+  font-weight: bold;
+}
+
+.wallet-button {
+  flex: 1;
+  min-width: 150px;
+}
+
+.language-btn {
+  padding: 8px 12px;
+  background: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #ffffff);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+.language-btn:hover {
+  opacity: 0.8;
+}
+
+.language-btn:active {
+  opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  .navbar-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .wallet-button {
+    width: 100%;
+  }
+}
